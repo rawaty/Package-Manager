@@ -199,7 +199,6 @@ app.get('/', (req, res) => {
 
 // Error handling middleware
 app.use((err, req, res, next) => {
-    console.error('Server error:', err);
     res.status(500).json({
         error: 'Internal server error',
         message: err.message
@@ -216,24 +215,5 @@ app.use((req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`
-🚀 Package Manager & Task Runner POC Server
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📍 Server: http://localhost:${PORT}
-📍 API: http://localhost:${PORT}/api
-📍 Health: http://localhost:${PORT}/api/health
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Available npm scripts:
-• npm run dev - Start development with auto-reload
-• npm run build - Build for production
-• npm run test - Run test suite
-• npm run lint - Check code quality
-• npm run dev:full - Start both frontend and backend
-
-Try different package managers:
-• npm install && npm start
-• yarn install && yarn start  
-• pnpm install && pnpm start
-    `);
+   
 });
