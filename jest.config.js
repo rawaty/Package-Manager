@@ -1,0 +1,20 @@
+module.exports = {
+    testEnvironment: 'node',
+    testMatch: [
+        '**/tests/**/*.test.js',
+        '**/__tests__/**/*.js'
+    ],
+    collectCoverageFrom: [
+        'client/js/**/*.js',
+        'server/**/*.js',
+        '!**/node_modules/**',
+        '!**/dist/**'
+    ],
+    coverageDirectory: 'coverage',
+    coverageReporters: [
+        'text',
+        'lcov',
+        'html'
+    ],
+    setupFilesAfterEnv: ['<rootDir>/tests/setup.js']
+};

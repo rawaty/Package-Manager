@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Manager & Task Runner POC</title>
+    <link rel="stylesheet" href="dist/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📦 Package Manager & Task Runner POC</h1>
+            <p>Understanding npm, yarn, pnpm and npm scripts</p>
+        </header>
+
+        <main class="main">
+            <section class="card">
+                <h2>🛠️ Package Managers</h2>
+                <div class="package-managers">
+                    <div class="pm-card">
+                        <h3>NPM</h3>
+                        <p>Default Node.js package manager</p>
+                        <code>npm install</code>
+                    </div>
+                    <div class="pm-card">
+                        <h3>Yarn</h3>
+                        <p>Fast, reliable, and secure dependency management</p>
+                        <code>yarn install</code>
+                    </div>
+                    <div class="pm-card">
+                        <h3>PNPM</h3>
+                        <p>Fast, disk space efficient package manager</p>
+                        <code>pnpm install</code>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>⚡ Task Runners (npm scripts)</h2>
+                <div class="scripts-demo">
+                    <button onclick="runScript('dev')" class="script-btn">Run Dev Server</button>
+                    <button onclick="runScript('build')" class="script-btn">Build Project</button>
+                    <button onclick="runScript('test')" class="script-btn">Run Tests</button>
+                    <button onclick="runScript('lint')" class="script-btn">Lint Code</button>
+                </div>
+                <div id="output" class="output"></div>
+            </section>
+
+            <section class="card">
+                <h2>📊 Project Statistics</h2>
+                <div id="stats" class="stats"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dist/bundle.js"></script>
+</body>
+</html>

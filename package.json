@@ -1,0 +1,50 @@
+{
+  "name": "package-manager-task-runner-poc",
+  "version": "1.0.0",
+  "description": "A comprehensive POC demonstrating package managers and task runners",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "build": "npm run build:js",
+    "build:js": "webpack --mode production",
+    "build:css": "sass client/styles/main.scss client/dist/style.css",
+    "dev:frontend": "webpack serve --mode development",
+    "dev:backend": "nodemon server/index.js",
+    "dev:full": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint client/ server/",
+    "lint:fix": "eslint client/ server/ --fix",
+    "clean": "rimraf client/dist node_modules/.cache",
+    "install:all": "npm install",
+    "postinstall": "npm run build",
+    "pre-commit": "npm run lint && npm run test",
+    "deploy": "npm run clean && npm run build && npm start"
+  },
+  "keywords": ["package-manager", "task-runner", "npm-scripts", "automation"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1",
+    "sass": "^1.63.6",
+    "eslint": "^8.44.0",
+    "jest": "^29.6.1",
+    "concurrently": "^8.2.0",
+    "rimraf": "^5.0.1",
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "babel-loader": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
